@@ -1,0 +1,7 @@
+[Unit]
+Description=Mise a jour de Lis-moi depuis GitHub
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/lismoi-update

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets et donnees locales
+.env
+data/
+*.mp3
+!app/static/*.mp3
+
+# Divers
+.DS_Store
+*.log

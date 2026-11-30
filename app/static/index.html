@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lis-moi</title>
+  <meta name="description" content="Fait lire vos documents a voix haute.">
+  <meta name="theme-color" content="#14213d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lis-moi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="topbar-back" id="back-button" aria-label="Retour" hidden>‹</button>
+    <h1 class="topbar-title" id="topbar-title">Lis-moi</h1>
+    <span class="topbar-status" id="online-status" hidden>hors ligne</span>
+  </header>
+
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <section class="miniplayer" id="miniplayer" hidden>
+    <button class="miniplayer-main" id="miniplayer-open">
+      <span class="miniplayer-title" id="miniplayer-title"></span>
+      <span class="miniplayer-time" id="miniplayer-time"></span>
+    </button>
+    <button class="miniplayer-toggle" id="miniplayer-toggle" aria-label="Lecture / pause">▶</button>
+    <div class="miniplayer-progress"><div id="miniplayer-bar"></div></div>
+  </section>
+
+  <nav class="tabbar" id="tabbar">
+    <a href="#/" data-tab="library"><span class="tab-icon">▤</span>Bibliothèque</a>
+    <a href="#/add" data-tab="add"><span class="tab-icon">＋</span>Ajouter</a>
+    <a href="#/settings" data-tab="settings"><span class="tab-icon">⚙</span>Réglages</a>
+  </nav>
+
+  <div class="toast" id="toast" hidden></div>
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

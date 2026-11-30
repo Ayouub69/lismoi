@@ -1,0 +1,10 @@
+[Unit]
+Description=Verifie les mises a jour de Lis-moi toutes les 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

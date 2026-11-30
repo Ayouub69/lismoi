@@ -1,0 +1,16 @@
+{$DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 120MB
+	}
+	reverse_proxy app:8000 {
+		transport http {
+			read_timeout 600s
+			write_timeout 600s
+		}
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+	}
+}

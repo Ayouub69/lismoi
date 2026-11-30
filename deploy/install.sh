@@ -78,6 +78,11 @@ if [ ! -f .env ]; then
   echo "Vous pourrez modifier ces valeurs plus tard dans $INSTALL_DIR/.env puis relancer : docker compose up -d"
 fi
 
+if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -q "Status: active"; then
+  log "Ouverture des ports 80 et 443 (ufw)"
+  ufw allow 80/tcp >/dev/null && ufw allow 443/tcp >/dev/null
+fi
+
 log "Construction et demarrage"
 docker compose up -d --build
 

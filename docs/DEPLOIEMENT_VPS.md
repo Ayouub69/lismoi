@@ -33,6 +33,10 @@ Le script demande ensuite :
 
 Puis il construit l'image, démarre `app` + `caddy` et installe le timer de mise à jour. Première ouverture : `https://VOTRE_DOMAINE` dans Safari sur l'iPhone → mot de passe → Partager → « Sur l'écran d'accueil ».
 
+## 2 bis. VPS avec un nginx déjà présent
+
+Si les ports 80/443 sont déjà occupés par nginx (un autre site sur le même VPS), le script le détecte : Caddy est désactivé (`COMPOSE_PROFILES=` vide dans `.env`), l'application écoute sur `127.0.0.1:8000`, un site nginx `lismoi.conf` est créé à partir de `deploy/nginx-lismoi.conf` et certbot obtient le certificat HTTPS (`certbot --nginx -d DOMAINE`). Le site existant n'est pas modifié. Pour changer de domaine ensuite : modifiez `DOMAIN` et `BASE_URL` dans `.env`, supprimez `/etc/nginx/sites-enabled/lismoi.conf`, puis relancez le script.
+
 ## 3. Mise à jour
 
 Un timer systemd (`lismoi-update.timer`) vérifie GitHub toutes les 5 minutes et reconstruit l'application si de nouveaux commits existent sur `main`. Pour forcer :

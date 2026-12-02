@@ -7,8 +7,8 @@ services:
       DATA_DIR: /data
     volumes:
       - lismoi_data:/data
-    expose:
-      - "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
       interval: 30s
@@ -16,7 +16,10 @@ services:
       retries: 3
 
   caddy:
+    # Actif seulement si COMPOSE_PROFILES=caddy dans .env (ports 80/443 libres).
+    # Avec un nginx deja present, Lis-moi est servi par nginx (deploy/nginx-lismoi.conf).
     image: caddy:2
+    profiles: ["caddy"]
     restart: unless-stopped
     environment:
       DOMAIN: ${DOMAIN}
